@@ -1,0 +1,168 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+
+\title[Uniqueness for the one-dimensional Riesz gas]{Uniqueness of the Gibbs state of the one-dimensional Riesz gas at fixed activity}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We prove that for the one-dimensional Riesz gas with pair energy $r^{-s}$, $s>1$, at every inverse temperature $\beta>0$ and every activity $z>0$, the grand-canonical Gibbs state in the class considered by Lewin is unique. Uniqueness was known for $s>2$, and Lewin's survey lists the range $1<s\le2$ as open. The proof works with the gaps between consecutive particles under the Palm measure. In these coordinates the free-energy functional, multiplied by the mean gap, becomes an entropy plus an energy minus a term that is linear in the mean gap, so two states of different densities can be compared. A displacement-convexity interpolation of gap sequences with unequal means, and strict convexity of the nearest-neighbour energy, then exclude two distinct minimizers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $s>1$ and consider the one-dimensional Riesz gas: point configurations on $\mathbb R$ with pair energy $r^{-s}$ at distance $r$, inverse temperature $\beta>0$ and activity $z=e^{\beta\mu}>0$. Lewin's survey defines a class of grand-canonical Gibbs states for this interaction~\cite[Definition~15]{Lew22}, shows that in dimension one they are translation invariant for all $s>1$, proves uniqueness for $s>2$~\cite[Theorem~47]{Lew22}, and records the range $1<s\le2$ as open, with uniqueness expected at $s=2$, where the pressure is known to be smooth~\cite[Remark~7 and the discussion after Theorem~47]{Lew22}. Huesmann and M\"uller proved uniqueness of the stationary free-energy minimizer at prescribed unit intensity for $s>1$~\cite[Theorem~1.1 and Corollary~5.14]{HM25}, using an interpolation of gap sequences; Boursier proved convergence of the circular finite-volume laws~\cite[Theorem~3]{Bou22}. Neither statement alone decides uniqueness at fixed activity, because two Gibbs states at the same activity might have different densities.
+
+\begin{theorem}\label{thm:main}
+For $s>1$, $\beta>0$ and $z>0$, the class of Gibbs states of~\cite[Definition~15]{Lew22} for the one-dimensional Riesz gas has exactly one element.
+\end{theorem}
+
+The proof compares states of different densities per particle rather than per unit length: in gap coordinates the density enters only through a linear term (Section~\ref{sec:gaps}), and an interpolation of gap sequences with unequal means (Section~\ref{sec:interp}) makes the comparison possible.
+
+\section{The variational principle in gap coordinates}\label{sec:gaps}
+
+Every state in the class is stationary~\cite[Theorem~47]{Lew22}; this input is essential, and it rests on the relative-entropy argument of Fr\"ohlich and Pfister~\cite{FP81}, which is stated there in two dimensions and recorded by Lewin for $d\in\{1,2\}$. The local bounds on the correlation functions and on exponential moments of the number of points required in~\cite[Definition~15]{Lew22} give a finite second moment of the number of points in a unit interval, hence tempering in Georgii's sense. The potential is nonnegative, integrable at infinity and nonintegrable at zero, so it satisfies the hypotheses of Georgii's variational principle~\cite[Theorem~3.4]{Geo95} (see also~\cite[Theorems~2 and~3]{Geo94}): every stationary Gibbs state minimizes, over stationary point processes $P$, the functional
+\[
+ J_z(P)=I(P\mid\mathrm{Pois}_1)+\beta W(P)-\rho(P)\log z,
+\]
+where $I$ is the relative entropy per unit length with respect to the unit Poisson process, $W$ the unordered pair energy per unit length and $\rho$ the intensity. Let $c$ be the minimum value; it is finite. A Gibbs state in the class exists by the thermodynamic-limit construction preceding~\cite[Definition~15]{Lew22}.
+
+A nonempty stationary configuration has almost surely no leftmost or rightmost point, since such a point would have a translation-invariant law on $\mathbb R$. A Gibbs state at $z>0$ gives zero mass to the empty configuration, since otherwise the exterior of a fixed interval would be empty with positive probability and the DLR kernel would give positive probability to a finite nonempty configuration. So every Gibbs state has intensity $\rho\in(0,\infty)$ and points extending in both directions.
+
+Under the Palm measure, let $\Pi$ be the index-stationary law of the successive gaps $(g_i)_{i\in\mathbb Z}$, with mean $m=\E_\Pi g_1=1/\rho$; conversely, every index-stationary law of positive gaps with finite mean defines a stationary point process of intensity $1/m$ by Palm inversion. With $q=\mathrm{Exp}(1)$ and $\Pi_n$ the law of $n$ consecutive gaps, put
+\[
+ h(\Pi)=\sup_n\frac1nD(\Pi_n\,\|\,q^{\otimes n}),\qquad V(\Pi)=\E_\Pi\sum_{j\ge1}(g_1+\dots+g_j)^{-s}.
+\]
+The supremum is a limit by superadditivity. By Georgii and Zessin~\cite[Proposition~3.8]{GZ93}, $I(P\mid\mathrm{Pois}_1)=\rho\,h(\Pi)$ at unit intensity. For intensity $\rho=1/m$ let $\tilde P$ be the process rescaled to unit intensity, with gap law $\tilde\Pi$; then $I(P\mid\mathrm{Pois}_1)=\rho\,I(\tilde P\mid\mathrm{Pois}_1)+\rho\log\rho-\rho+1$ and $h(\Pi)=h(\tilde\Pi)-\log m+m-1$, so $I(P\mid\mathrm{Pois}_1)=\rho\,h(\Pi)$ for every intensity; in the ergodic case this is also Papangelou's identity~\cite[Theorems~3 and~3a]{Pap78}. By Campbell's formula, counting each pair from its left point, $W(P)=\rho\,V(\Pi)$; since the interaction is nonnegative, monotone convergence gives this without a moment assumption, both sides being $+\infty$ together. Multiplying $J_z(P)-c\ge0$ by $m$ gives, for every stationary law of positive gaps with finite mean,
+\begin{equation}\label{eq:K}
+ K(\Pi)=h(\Pi)+\beta V(\Pi)-\log z-c\,m\ge0,
+\end{equation}
+with equality for the gap law of every Gibbs state. The mean gap enters $K$ only linearly.
+
+\section{An interpolation of gap laws with unequal means}\label{sec:interp}
+
+\begin{lemma}[{cf.~\cite[Theorem~3.12 and Proposition~3.11]{HM25}}]\label{lem:interp}
+Let $\Pi^0,\Pi^1$ be stationary gap laws with finite means and finite $h$. There is a stationary joining $U$ of $\Pi^0$ and $\Pi^1$ such that the law $M$ of the coordinatewise midpoint $((g^0_i+g^1_i)/2)_i$ satisfies $h(M)\le\frac12(h(\Pi^0)+h(\Pi^1))$.
+\end{lemma}
+
+\begin{proof}
+Fix $n$. We first couple $\Pi^0_n$ and $\Pi^1_n$ so that the law $M_n$ of the midpoint satisfies
+\begin{equation}\label{eq:block}
+ D(M_n\,\|\,q^{\otimes n})\le\tfrac12\big(D(\Pi^0_n\,\|\,q^{\otimes n})+D(\Pi^1_n\,\|\,q^{\otimes n})\big).
+\end{equation}
+For laws supported in a box $[1/R,R]^n$, take the quadratic optimal transport coupling: the Lebesgue entropy is displacement convex~\cite[Theorem~2.2]{McC97}, and the negative log-density of $q^{\otimes n}$ on the orthant is the linear function $\sum x_i$, whose integral is affine along the interpolation. For general laws, condition both on the box and let $R\to\infty$: the conditional entropies converge to the original ones, the couplings are tight, any limit has the correct marginals, and lower semicontinuity of relative entropy gives~\eqref{eq:block}. Only first moments are needed.
+
+Concatenate independent copies of these coupled $n$-blocks in both directions and choose the position of the origin uniformly in its block. This is a stationary joining $U_n$ of block approximations of $\Pi^0,\Pi^1$, whose midpoint process has specific relative entropy at most $D(M_n\|q^{\otimes n})/n$: a window of length $L$ meets at most $L/n+2$ independent blocks, a partial block has relative entropy at most that of a full block, and convexity handles the average over the offset. On a window of $k$ coordinates a block boundary falls inside with probability at most $(k-1)/n$, and away from it each coordinate sequence has its prescribed $k$-block law. The joinings $U_n$ are tight in the product topology, any subsequential limit $U$ is stationary with marginals $\Pi^0,\Pi^1$, the midpoint map is continuous, and $h$ is lower semicontinuous as a supremum of lower semicontinuous block entropies. This proves the lemma; no energy estimate at block boundaries is needed.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Suppose that two distinct Gibbs states exist, with gap laws $\Pi^0\ne\Pi^1$ (distinct by Palm inversion). Both have finite means, and finite $h$ and $V$, because $J_z=c$ and the first two terms of $J_z$ are nonnegative. Let $U$ and $M$ be as in Lemma~\ref{lem:interp}. Under $U$ the first gaps differ with positive probability, since otherwise stationarity would force the two sequences to coincide. Strict convexity of $x\mapsto x^{-s}$ gives a strict inequality for the $j=1$ term of $V$, and the terms with $j\ge2$ are convex in the two forward sums, so
+\[
+ V(M)<\tfrac12\big(V(\Pi^0)+V(\Pi^1)\big).
+\]
+The mean gap of $M$ is the average of the two means. Hence, by Lemma~\ref{lem:interp}, $K(M)<\frac12(K(\Pi^0)+K(\Pi^1))=0$, contradicting~\eqref{eq:K}. \qed
+
+\begin{remark}
+Two consistency checks of the normalizations in Section~\ref{sec:gaps}: for a Poisson process of intensity $\rho$ the gaps are exponential of rate $\rho$, and $\rho\,h=\rho\log\rho+1-\rho$, the relative entropy per unit length of $\mathrm{Pois}_\rho$ with respect to $\mathrm{Pois}_1$; for a uniformly shifted lattice of spacing $m$, $\rho V=m^{-s-1}\zeta(s)$, the energy per unit length of unordered pairs. At $s=2$ there is a second argument: differentiability of the pressure in $\mu$~\cite[Remark~7]{Lew22} forces all Gibbs states at a given activity to have the same density, and after rescaling to unit density the fixed-intensity uniqueness of Huesmann and M\"uller~\cite{HM25} applies.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code were used.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main} and its proof were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The gap interpolation follows Huesmann and M\"uller~\cite{HM25}, the variational principle is Georgii's~\cite{Geo94}, and the question is from Lewin's survey~\cite{Lew22}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Bou22}
+J.~Boursier,
+\emph{Decay of correlations and thermodynamic limit for the circular Riesz gas},
+arXiv:2209.00396.
+
+\bibitem{FP81}
+J.~Fr\"ohlich and C.-E.~Pfister,
+\emph{On the absence of spontaneous symmetry breaking and of crystalline ordering in two-dimensional systems},
+Comm.\ Math.\ Phys.\ \textbf{81} (1981), 277--298. \url{https://doi.org/10.1007/BF01208901}
+
+\bibitem{Geo94}
+H.-O.~Georgii,
+\emph{Large deviations and the equivalence of ensembles for Gibbsian particle systems with superstable interaction},
+Probab.\ Theory Related Fields \textbf{99} (1994), 171--195. \url{https://doi.org/10.1007/BF01199021}
+
+\bibitem{Geo95}
+H.-O.~Georgii,
+\emph{The equivalence of ensembles for classical systems of particles},
+J.\ Stat.\ Phys.\ \textbf{80} (1995), 1341--1378. \url{https://doi.org/10.1007/BF02179874}
+
+\bibitem{GZ93}
+H.-O.~Georgii and H.~Zessin,
+\emph{Large deviations and the maximum entropy principle for marked point random fields},
+Probab.\ Theory Related Fields \textbf{96} (1993), 177--204. \url{https://doi.org/10.1007/BF01192132}
+
+\bibitem{HM25}
+M.~Huesmann and B.~M\"uller,
+\emph{Gap metrics for stationary point processes and quantitative convexity of the free energy},
+arXiv:2509.08659 (2025).
+
+\bibitem{Lew22}
+M.~Lewin,
+\emph{Coulomb and Riesz gases: the known and the unknown},
+J.\ Math.\ Phys.\ \textbf{63} (2022), 061101. \url{https://doi.org/10.1063/5.0086835}
+
+\bibitem{McC97}
+R.~J.~McCann,
+\emph{A convexity principle for interacting gases},
+Adv.\ Math.\ \textbf{128} (1997), 153--179. \url{https://doi.org/10.1006/aima.1997.1634}
+
+\bibitem{Pap78}
+F.~Papangelou,
+\emph{On the entropy rate of stationary point processes and its discrete approximation},
+Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{44} (1978), 191--211. \url{https://doi.org/10.1007/BF00534210}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
